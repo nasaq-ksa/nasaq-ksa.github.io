@@ -1,0 +1,280 @@
+{
+  "settings": {
+    "storeName": "نَسَق",
+    "storeNameEn": "NASAQ",
+    "heroTitle": "مختارات عروض الحدث",
+    "heroText": "فرزنا لك الأفضل من عروض شركاء Shein — اطلب القطعة مباشرة قبل نفاد المقاسات",
+    "trustPoints": [
+      "فرز يومي لأفضل القطع",
+      "روابط مباشرة لمنتجات Shein",
+      "الأسعار بالريال السعودي"
+    ],
+    "contactUrl": "",
+    "contactLabel": "اسأل عن قطعة",
+    "eventTitle": "حدث شركاء Shein",
+    "eventText": "عروض لفترة محدودة",
+    "eventEnd": "2026-12-31T20:59:00.000Z",
+    "goMode": "direct",
+    "autoRedirect": false,
+    "autoRedirectSeconds": 3
+  },
+  "products": [
+    {
+      "id": "red-midi-dress",
+      "name": "bingyuanjing أحذية رياضية رجالية من شبكة تنفس مع كعب سميك، أحذية عصرية طويلة ،موديل جديد",
+      "description": "فستان بقصّة واسعة وتطريز زهور ناعم، مع حزام عريض يحدد الخصر. مناسب للمناسبات النهارية والعزائم.",
+      "price": 93,
+      "oldPrice": 101,
+      "category": "men",
+      "images": [
+        "https://img.ltwebstatic.com/v4/j/spmp/2025/05/14/e2/17472179715a36888b185d84b06712207229d9d8e0_thumbnail_750x999.webp",
+        "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?crop=focalpoint&fp-x=0.52&fp-y=0.52&fp-z=2.2"
+      ],
+      "affiliateUrl": "https://onelink.shein.com/65/6c2o1q545hji?ismg_ol=3zNHDcGPjdy_01_KOC-C",
+      "isEvent": true,
+      "badge": "عرض الحدث",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "أحمر",
+        "كحلي"
+      ],
+      "keywords": [
+        "فستان",
+        "ميدي",
+        "ورود",
+        "مناسبات",
+        "dress"
+      ],
+      "popularity": 95,
+      "createdAt": "2026-12-20"
+    },
+    {
+      "id": "pink-chain-bag",
+      "name": "حقيبة كتف وردية بسلسلة معدنية",
+      "description": "حقيبة صغيرة بغطاء مغناطيسي وسلسلة معدنية، تتسع للهاتف والمحفظة والأساسيات.",
+      "price": 59,
+      "oldPrice": 99,
+      "category": "bags-shoes",
+      "images": [
+        "https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d",
+        "https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?crop=focalpoint&fp-x=0.75&fp-y=0.35&fp-z=2"
+      ],
+      "affiliateUrl": "https://ar.shein.com/",
+      "isEvent": true,
+      "badge": "عرض الحدث",
+      "sizes": [
+        "مقاس واحد"
+      ],
+      "colors": [
+        "وردي"
+      ],
+      "keywords": [
+        "شنطة",
+        "حقيبة",
+        "كروس",
+        "bag"
+      ],
+      "popularity": 90,
+      "createdAt": "2026-12-19",
+      "demo": true
+    },
+    {
+      "id": "copper-bomber-jacket",
+      "name": "جاكيت بومبر خفيف بلون نحاسي",
+      "description": "جاكيت بسحّاب أمامي وجيب على الكم وأطراف مطاطية. خفيف ويناسب الطقس المعتدل.",
+      "price": 109,
+      "oldPrice": 169,
+      "category": "men",
+      "images": [
+        "https://images.unsplash.com/photo-1591047139829-d91aecb6caea",
+        "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?crop=focalpoint&fp-x=0.7&fp-y=0.55&fp-z=2.2"
+      ],
+      "affiliateUrl": "https://ar.shein.com/",
+      "isEvent": true,
+      "badge": "عرض الحدث",
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        "نحاسي",
+        "أسود",
+        "زيتي"
+      ],
+      "keywords": [
+        "جاكيت",
+        "رجالي",
+        "بومبر",
+        "jacket"
+      ],
+      "popularity": 78,
+      "createdAt": "2026-12-18",
+      "demo": true
+    },
+    {
+      "id": "crescent-necklace",
+      "name": "قلادة هلال ذهبية متعددة الطبقات",
+      "description": "سلاسل بأطوال مختلفة مع حجر أخضر مزرق وتعليقة هلال مرصّعة.",
+      "price": 19,
+      "oldPrice": 32,
+      "category": "accessories",
+      "images": [
+        "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f"
+      ],
+      "affiliateUrl": "https://ar.shein.com/",
+      "isEvent": false,
+      "badge": "فرز نَسَق",
+      "sizes": [
+        "مقاس واحد"
+      ],
+      "colors": [
+        "ذهبي"
+      ],
+      "keywords": [
+        "سلسال",
+        "عقد",
+        "مجوهرات",
+        "necklace"
+      ],
+      "popularity": 84,
+      "createdAt": "2026-12-17",
+      "demo": true
+    },
+    {
+      "id": "denim-heart-shirt",
+      "name": "قميص دنيم بنقشة قلوب صغيرة",
+      "description": "قميص خفيف بأكمام ثلاثة أرباع وجيب أمامي، يُلبس وحده أو مفتوحاً فوق قطعة أساسية.",
+      "price": 55,
+      "oldPrice": 82,
+      "category": "women",
+      "images": [
+        "https://images.unsplash.com/photo-1596755094514-f87e34085b2c",
+        "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?crop=focalpoint&fp-x=0.62&fp-y=0.52&fp-z=2.4"
+      ],
+      "affiliateUrl": "https://ar.shein.com/",
+      "isEvent": false,
+      "badge": "فرز نَسَق",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "أزرق دنيم"
+      ],
+      "keywords": [
+        "قميص",
+        "جينز",
+        "بلوزة",
+        "shirt"
+      ],
+      "popularity": 66,
+      "createdAt": "2026-12-16",
+      "demo": true
+    },
+    {
+      "id": "round-sunglasses",
+      "name": "نظارة شمسية دائرية بإطار ذهبي",
+      "description": "إطار معدني رفيع وعدسات خضراء داكنة بتصميم كلاسيكي يناسب الجميع.",
+      "price": 18,
+      "oldPrice": 36,
+      "category": "accessories",
+      "images": [
+        "https://images.unsplash.com/photo-1511499767150-a48a237f0083"
+      ],
+      "affiliateUrl": "https://ar.shein.com/",
+      "isEvent": true,
+      "badge": "عرض الحدث",
+      "sizes": [
+        "مقاس واحد"
+      ],
+      "colors": [
+        "أخضر",
+        "أسود"
+      ],
+      "keywords": [
+        "نظارة",
+        "شمسية",
+        "صيف",
+        "sunglasses"
+      ],
+      "popularity": 88,
+      "createdAt": "2026-12-15",
+      "demo": true
+    },
+    {
+      "id": "checked-throw",
+      "name": "بطانية كنب مربعات بأطراف مشرشبة",
+      "description": "غطاء ناعم للكنبة أو السرير بنقشة مربعات هادئة وأطراف مشرشبة.",
+      "price": 69,
+      "oldPrice": 92,
+      "category": "home",
+      "images": [
+        "https://images.unsplash.com/photo-1578500494198-246f612d3b3d",
+        "https://images.unsplash.com/photo-1578500494198-246f612d3b3d?crop=focalpoint&fp-x=0.5&fp-y=0.65&fp-z=2"
+      ],
+      "affiliateUrl": "https://ar.shein.com/",
+      "isEvent": false,
+      "badge": "فرز نَسَق",
+      "sizes": [
+        "130×170 سم"
+      ],
+      "colors": [
+        "رمادي داكن"
+      ],
+      "keywords": [
+        "منزل",
+        "غطاء",
+        "مفرش",
+        "ديكور",
+        "blanket"
+      ],
+      "popularity": 52,
+      "createdAt": "2026-12-14",
+      "demo": true
+    },
+    {
+      "id": "white-cotton-tee",
+      "name": "تيشيرت رجالي أبيض بياقة دائرية",
+      "description": "تيشيرت أساسي بقصّة مستقيمة وقماش قطني، يسهل تنسيقه مع أي قطعة.",
+      "price": 26.5,
+      "oldPrice": 38,
+      "category": "men",
+      "images": [
+        "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab"
+      ],
+      "affiliateUrl": "https://ar.shein.com/",
+      "isEvent": false,
+      "badge": "فرز نَسَق",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        "أبيض",
+        "أسود",
+        "رمادي"
+      ],
+      "keywords": [
+        "تيشيرت",
+        "بلوزة",
+        "قطن",
+        "tshirt"
+      ],
+      "popularity": 71,
+      "createdAt": "2026-12-12",
+      "demo": true
+    }
+  ]
+}
