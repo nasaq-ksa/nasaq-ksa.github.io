@@ -3,17 +3,16 @@
     "storeName": "نَسَق",
     "storeNameEn": "NASAQ",
     "heroTitle": "مختارات عروض الحدث",
-    "heroText": "فرزنا لك الأفضل من عروض شركاء Shein — اطلب القطعة مباشرة قبل نفاد المقاسات",
+    "heroText": "فرزنا لك الأفضل من عروض شركاء Shein \nاطلب القطعة مباشرة قبل نفاد الكمية",
     "trustPoints": [
       "فرز يومي لأفضل القطع",
-      "روابط مباشرة لمنتجات Shein",
-      "الأسعار بالريال السعودي"
+      "روابط مباشرة لمنتجات Shein"
     ],
-    "contactUrl": "",
+    "contactUrl": "https://wa.me/249963824797",
     "contactLabel": "اسأل عن قطعة",
     "eventTitle": "حدث شركاء Shein",
     "eventText": "عروض لفترة محدودة",
-    "eventEnd": "2026-12-31T20:59:00.000Z",
+    "eventEnd": "2027-12-31T20:59:00.000Z",
     "goMode": "direct",
     "autoRedirect": false,
     "autoRedirectSeconds": 3
@@ -21,34 +20,35 @@
   "products": [
     {
       "id": "red-midi-dress",
-      "name": "bingyuanjing أحذية رياضية رجالية من شبكة تنفس مع كعب سميك، أحذية عصرية طويلة ،موديل جديد",
-      "description": "فستان بقصّة واسعة وتطريز زهور ناعم، مع حزام عريض يحدد الخصر. مناسب للمناسبات النهارية والعزائم.",
+      "name": "bingyuanjing",
+      "description": "أحذية رياضية رجالية من شبكة تنفس مع كعب سميك، أحذية عصرية طويلة ،موديل جديد",
       "price": 93,
       "oldPrice": 101,
       "category": "men",
       "images": [
+        "https://img.ltwebstatic.com/v4/j/spmp/2025/05/14/3e/1747217971955c1a19535a74814f307e122f203b1f_thumbnail_750x999.webp",
         "https://img.ltwebstatic.com/v4/j/spmp/2025/05/14/e2/17472179715a36888b185d84b06712207229d9d8e0_thumbnail_750x999.webp",
-        "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?crop=focalpoint&fp-x=0.52&fp-y=0.52&fp-z=2.2"
+        "https://img.ltwebstatic.com/v4/j/spmp/2025/05/14/a2/174721797224472a66611b8dd9b8d0f634fc31dded_thumbnail_750x999.webp"
       ],
       "affiliateUrl": "https://onelink.shein.com/65/6c2o1q545hji?ismg_ol=3zNHDcGPjdy_01_KOC-C",
       "isEvent": true,
       "badge": "عرض الحدث",
       "sizes": [
-        "S",
-        "M",
-        "L",
-        "XL"
+        "40",
+        "41",
+        "42",
+        "43",
+        "44"
       ],
       "colors": [
-        "أحمر",
-        "كحلي"
+        "رمادي"
       ],
       "keywords": [
-        "فستان",
-        "ميدي",
-        "ورود",
-        "مناسبات",
-        "dress"
+        "bingyuanjing",
+        "أحذية",
+        "رياضية رجالية من شبكة تنفس مع كعب سميك",
+        "أحذية عصرية طويلة",
+        "موديل جديد"
       ],
       "popularity": 95,
       "createdAt": "2026-12-20"
@@ -56,32 +56,31 @@
     {
       "id": "pink-chain-bag",
       "name": "حقيبة كتف وردية بسلسلة معدنية",
-      "description": "حقيبة صغيرة بغطاء مغناطيسي وسلسلة معدنية، تتسع للهاتف والمحفظة والأساسيات.",
-      "price": 59,
+      "description": "عباية نسائية مفتوحة للربيع والخريف باللون البني الداكن مع حافة دانتيل وأزرار على شكل ضفدع وبطانة متباينة، ملابس خارجية طويلة مناسبة لتجمعات العائلة والمهرجانات والزيارات والخروجات اليومية +50 تم البيع\n🎁كوبون خصم 50٪ لكل مستخدم جديد!",
+      "price": 73,
       "oldPrice": 99,
-      "category": "bags-shoes",
+      "category": "women",
       "images": [
-        "https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d",
-        "https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?crop=focalpoint&fp-x=0.75&fp-y=0.35&fp-z=2"
+        "https://img.ltwebstatic.com/v4/j/smartflow/2026/09/21/72/178997021930e9455fc636c85a03bbe76076a64fde_thumbnail_750x999.webp",
+        "https://img.ltwebstatic.com/v4/j/smartflow/2026/09/21/a8/17899702190b0379cfb74a1e7206d3ec4677e34204_thumbnail_750x999.webp",
+        "https://img.ltwebstatic.com/v4/j/smartflow/2026/09/21/33/178997021924b19ac7b6b04c2e5c210a31e118e844_thumbnail_750x999.webp",
+        "https://img.ltwebstatic.com/v4/j/smartflow/2026/09/21/9c/1789970219a3f8310645a491dd1eeda017563d68f6_thumbnail_750x999.webp",
+        "https://img.ltwebstatic.com/v4/j/smartflow/2026/09/21/44/17899702197021da4e67a4df82f97945e227e4ea15_thumbnail_750x999.webp"
       ],
-      "affiliateUrl": "https://ar.shein.com/",
+      "affiliateUrl": "https://onelink.shein.com/65/6c2rfafnyhjb?ismg_ol=KhyTfb6RqYE_01_KOC-C",
       "isEvent": true,
       "badge": "عرض الحدث",
-      "sizes": [
-        "مقاس واحد"
-      ],
+      "sizes": [],
       "colors": [
-        "وردي"
+        "البني الداكن"
       ],
       "keywords": [
-        "شنطة",
-        "حقيبة",
-        "كروس",
-        "bag"
+        "عباية",
+        "عبائة",
+        "بني"
       ],
-      "popularity": 90,
-      "createdAt": "2026-12-19",
-      "demo": true
+      "popularity": 100,
+      "createdAt": "2026-12-19"
     },
     {
       "id": "copper-bomber-jacket",
