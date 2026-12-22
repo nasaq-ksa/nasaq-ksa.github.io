@@ -1,5 +1,5 @@
 /* ==========================================================================
-   منطق المتجر: عرض المنتجات، البحث والتصفية، المفضلة، العداد، والتحويل إلى SHEIN
+   نَسَق: عرض المنتجات، البحث والتصفية، المفضلة، العداد، والانتقال المباشر إلى Shein
    كل البيانات والإعدادات تأتي من data/products.json
    الدوال المشتركة مع لوحة الإدارة متاحة عبر window.StoreKit
    ========================================================================== */
@@ -7,7 +7,10 @@
   'use strict';
 
   const DATA_URL = 'data/products.json';
-  const WISH_KEY = 'shein-store-wishlist';
+  const WISH_KEY = 'nasaq-wishlist';
+  const GO_LABEL = 'للانتقال إلى Shein الآن';
+  const LOGO_URL = 'images/logo.png';
+  const BANNER_URL = 'images/hero-banner.webp';
 
   const CATEGORIES = {
     women: 'أزياء نسائية',
@@ -17,41 +20,26 @@
     home: 'المنزل'
   };
 
-  const CURRENCIES = {
-    USD: { label: 'دولار أمريكي', symbol: '$', prefix: true },
-    SAR: { label: 'ريال سعودي', symbol: 'ر.س' },
-    AED: { label: 'درهم إماراتي', symbol: 'د.إ' },
-    KWD: { label: 'دينار كويتي', symbol: 'د.ك' },
-    QAR: { label: 'ريال قطري', symbol: 'ر.ق' },
-    BHD: { label: 'دينار بحريني', symbol: 'د.ب' },
-    OMR: { label: 'ريال عماني', symbol: 'ر.ع' },
-    EGP: { label: 'جنيه مصري', symbol: 'ج.م' },
-    JOD: { label: 'دينار أردني', symbol: 'د.أ' },
-    MAD: { label: 'درهم مغربي', symbol: 'د.م' },
-    EUR: { label: 'يورو', symbol: '€', prefix: true },
-    GBP: { label: 'جنيه إسترليني', symbol: '£', prefix: true }
-  };
-
   const DEFAULT_SETTINGS = {
-    storeName: 'مختارات',
-    heroTitle: 'اخترنا لك من SHEIN ما يستحق',
-    heroText: 'تصفّح القطع المختارة، انسخ الكود، وأكمل طلبك من موقع SHEIN الرسمي.',
-    heroImage: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8',
-    couponCode: '',
-    couponText: '',
-    couponMethod: 'coupon',
-    currency: 'USD',
+    storeName: 'نَسَق',
+    storeNameEn: 'NASAQ',
+    heroTitle: 'مختارات عروض الحدث',
+    heroText: 'فرزنا لك الأفضل من عروض شركاء Shein — اطلب القطعة مباشرة قبل نفاد المقاسات',
+    trustPoints: ['فرز يومي لأفضل القطع', 'روابط مباشرة لمنتجات Shein', 'الأسعار بالريال السعودي'],
     contactUrl: '',
-    contactLabel: 'اسأل عن منتج',
-    eventTitle: 'حدث شركاء SHEIN',
+    contactLabel: 'اسأل عن قطعة',
+    eventTitle: 'حدث شركاء Shein',
     eventText: '',
     eventEnd: '',
-    autoRedirect: true,
+    goMode: 'direct',
+    autoRedirect: false,
     autoRedirectSeconds: 3
   };
 
   /* أيقونات Lucide المستخدمة فقط (lucide.dev، رخصة ISC) لتخفيف حجم الصفحة */
   const ICONS = {
+    'list-checks': '<path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/>',
+    'link': '<path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"/><path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"/><path d="m9 15 6-6"/>',
     'heart': '<path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/>',
     'search': '<path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/>',
     'copy': '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
@@ -59,7 +47,6 @@
     'x': '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
     'house': '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
     'tag': '<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/>',
-    'shopping-bag': '<path d="M16 10a4 4 0 0 1-8 0"/><path d="M3.103 6.034h17.794"/><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"/>',
     'message-circle': '<path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/>',
     'share-2': '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/>',
     'trash-2': '<path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
@@ -75,6 +62,9 @@
     'circle-alert': '<circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/>',
     'circle-check': '<circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/>'
   };
+
+  /* رمز الريال السعودي الرسمي كما نشره البنك المركزي السعودي (sama.gov.sa) */
+  const SAR_SYMBOL = '<path d="M699.62,1113.02h0c-20.06,44.48-33.32,92.75-38.4,143.37l424.51-90.24c20.06-44.47,33.31-92.75,38.4-143.37l-424.51,90.24Z"/><path d="M1085.73,895.8c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.33v-135.2l292.27-62.11c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.27V66.13c-50.67,28.45-95.67,66.32-132.25,110.99v403.35l-132.25,28.11V0c-50.67,28.44-95.67,66.32-132.25,110.99v525.69l-295.91,62.88c-20.06,44.47-33.33,92.75-38.42,143.37l334.33-71.05v170.26l-358.3,76.14c-20.06,44.47-33.32,92.75-38.4,143.37l375.04-79.7c30.53-6.35,56.77-24.4,73.83-49.24l68.78-101.97v-.02c7.14-10.55,11.3-23.27,11.3-36.97v-149.98l132.25-28.11v270.4l424.53-90.28Z"/>';
 
   /* ---------------------------------------------------------------- أدوات */
 
@@ -124,14 +114,18 @@
     return n % 100 >= 3 && n % 100 <= 10 ? `${n} ${few}` : `${n} ${many}`;
   };
 
-  const money = (amount, currency) => {
-    const cur = CURRENCIES[currency] || { symbol: currency };
-    const digits = Number.isInteger(amount) ? 0 : 2;
-    const text = amount.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: 2 });
-    return cur.prefix ? `<bdi dir="ltr">${esc(cur.symbol)}${text}</bdi>` : `<bdi dir="rtl">${text} ${esc(cur.symbol)}</bdi>`;
-  };
+  const amountText = (amount) => amount.toLocaleString('en-US', {
+    minimumFractionDigits: Number.isInteger(amount) ? 0 : 2,
+    maximumFractionDigits: 2
+  });
 
-  const moneyText = (amount, currency) => money(amount, currency).replace(/<[^>]+>/g, '');
+  /** السعر مع رمز الريال: الرمز يسار الرقم وبينهما مسافة */
+  const money = (amount) => (
+    `<bdi class="money" dir="ltr"><svg class="sar" aria-hidden="true"><use href="#i-sar"/></svg>${amountText(amount)}<span class="sr-only"> ريال سعودي</span></bdi>`
+  );
+
+  /** نص عادي لرسائل واتساب */
+  const moneyText = (amount) => `${amountText(amount)} ر.س`;
 
   const discountOf = (product) => (
     product.oldPrice > product.price && product.price > 0
@@ -185,13 +179,22 @@
     ...(raw.demo ? { demo: true } : {})
   });
 
+  /** يحتفظ بالإعدادات المعروفة فقط، فتسقط حقول الأكواد والعملة من الملفات القديمة */
+  const normalizeSettings = (raw = {}) => {
+    const settings = {};
+    Object.entries(DEFAULT_SETTINGS).forEach(([key, value]) => { settings[key] = raw?.[key] ?? value; });
+    settings.trustPoints = (Array.isArray(settings.trustPoints) ? settings.trustPoints : String(settings.trustPoints).split('\n'))
+      .map((text) => String(text).trim()).filter(Boolean).slice(0, 3);
+    settings.goMode = settings.goMode === 'confirm' ? 'confirm' : 'direct';
+    settings.autoRedirect = Boolean(settings.autoRedirect);
+    settings.autoRedirectSeconds = Math.min(4, Math.max(2, Math.round(toNumber(settings.autoRedirectSeconds)) || 3));
+    return settings;
+  };
+
   const normalizeData = (raw) => {
     const list = Array.isArray(raw) ? raw : raw?.products;
     if (!Array.isArray(list)) throw new Error('الملف لا يحتوي على قائمة منتجات.');
-    const settings = { ...DEFAULT_SETTINGS, ...(Array.isArray(raw) ? {} : raw.settings) };
-    const seconds = Math.round(toNumber(settings.autoRedirectSeconds));
-    settings.autoRedirectSeconds = Math.min(4, Math.max(2, seconds || 3));
-    return { settings, products: list.map(normalizeProduct) };
+    return { settings: normalizeSettings(Array.isArray(raw) ? {} : raw.settings), products: list.map(normalizeProduct) };
   };
 
   const loadData = async () => {
@@ -208,16 +211,25 @@
 
   /* --------------------------------------------------------- بطاقة المنتج */
 
-  const priceHTML = (p, settings, withBadge = false) => {
+  const priceHTML = (p, withBadge = false) => {
     const off = discountOf(p);
-    return `<p class="price"><span class="price__now">${money(p.price, settings.currency)}</span>${
-      off ? `<s class="price__old">${money(p.oldPrice, settings.currency)}</s>` : ''}${
+    return `<p class="price"><span class="price__now">${money(p.price)}</span>${
+      off ? `<s class="price__old">${money(p.oldPrice)}</s>` : ''}${
       off && withBadge ? `<span class="qv__save">خصم ${off}%</span>` : ''}</p>`;
+  };
+
+  /** رابط حقيقي يفتح صفحة المنتج في Shein، ويعمل حتى داخل متصفحات التطبيقات */
+  const goLink = (p, cls = '') => {
+    const url = safeUrl(p.affiliateUrl);
+    return url
+      ? `<a class="btn ${cls}" data-action="go" data-id="${esc(p.id)}" href="${esc(url)}" target="_blank" rel="noopener noreferrer sponsored">${GO_LABEL}</a>`
+      : `<span class="btn ${cls}" aria-disabled="true">الرابط غير متوفر حالياً</span>`;
   };
 
   const cardHTML = (p, settings, { wished = false, eager = false, hoverImage = false } = {}) => {
     const off = discountOf(p);
-    const badge = p.isEvent && !isEventActive(settings) ? '' : p.badge;
+    const isEventBadge = fold(p.badge) === fold('عرض الحدث');
+    const badge = isEventBadge && !isEventActive(settings) ? '' : p.badge;
     const id = esc(p.id);
     return `
       <article class="card" data-id="${id}">
@@ -225,14 +237,14 @@
           ${p.images[0] ? imgTag(p.images[0], { alt: p.name, eager }) : fallbackHTML()}
           ${hoverImage && p.images[1] ? imgTag(p.images[1], { cls: 'alt' }) : ''}
           ${off ? `<span class="off-badge">خصم ${off}%</span>` : ''}
-          ${badge ? `<span class="tag-badge">${esc(badge)}</span>` : ''}
+          ${badge ? `<span class="tag-badge ${isEventBadge ? 'tag-badge--event' : ''}">${esc(badge)}</span>` : ''}
           <button type="button" class="card__open" data-action="quick-view" data-id="${id}" aria-label="معاينة ${esc(p.name)}"></button>
           <button type="button" class="heart" data-action="toggle-wish" data-id="${id}" aria-pressed="${wished}" aria-label="حفظ ${esc(p.name)} في المفضلة">${icon('heart')}</button>
         </div>
         <div class="card__body">
           <h3 class="card__name">${esc(p.name)}</h3>
-          ${priceHTML(p, settings)}
-          <div class="card__order"><button type="button" class="btn" data-action="order" data-id="${id}">اطلب الآن من SHEIN</button></div>
+          ${priceHTML(p)}
+          <div class="card__go">${goLink(p)}</div>
         </div>
       </article>`;
   };
@@ -305,16 +317,31 @@
   const injectIcons = () => {
     const symbols = Object.entries(ICONS)
       .map(([name, body]) => `<symbol id="i-${name}" viewBox="0 0 24 24">${body}</symbol>`).join('');
-    document.body.insertAdjacentHTML('afterbegin', `<svg aria-hidden="true" style="position:absolute;width:0;height:0">${symbols}</svg>`);
+    document.body.insertAdjacentHTML('afterbegin', `<svg aria-hidden="true" style="position:absolute;width:0;height:0">${symbols}<symbol id="i-sar" viewBox="0 0 1124.14 1256.39">${SAR_SYMBOL}</symbol></svg>`);
+  };
+
+  /** يستبدل الشعار النصي بصورة images/logo.png إن كانت مرفوعة، وإلا يبقى النص كما هو */
+  const upgradeLogo = () => {
+    const probe = new Image();
+    probe.onload = () => {
+      $$('.logo').forEach((logo) => {
+        const img = new Image();
+        img.src = LOGO_URL;
+        img.alt = 'نَسَق NASAQ';
+        logo.replaceChildren(img);
+      });
+    };
+    probe.src = LOGO_URL;
   };
 
   window.StoreKit = {
-    $, $$, icon, esc, safeUrl, toNumber, toList, plural, money, discountOf, imgUrl, imgTag, cardHTML,
+    $, $$, icon, esc, safeUrl, toNumber, toList, fold, plural, money, discountOf, imgUrl, imgTag, cardHTML,
     normalizeProduct, normalizeData, loadData, isEventActive, toast, copyText,
-    CATEGORIES, CURRENCIES, DEFAULT_SETTINGS
+    CATEGORIES, DEFAULT_SETTINGS
   };
 
   injectIcons();
+  upgradeLogo();
 
   /* ==========================================================================
      صفحة المتجر فقط
@@ -376,8 +403,8 @@
         </button>
         <div>
           <h3 class="card__name">${esc(p.name)}</h3>
-          ${priceHTML(p, state.settings)}
-          <button type="button" class="btn" data-action="order" data-id="${esc(p.id)}">اطلب الآن من SHEIN</button>
+          ${priceHTML(p)}
+          ${goLink(p)}
         </div>
         <button type="button" class="icon-btn" data-action="toggle-wish" data-id="${esc(p.id)}" aria-label="إزالة ${esc(p.name)} من المفضلة">${icon('trash-2')}</button>
       </article>`).join('') : `
@@ -406,7 +433,7 @@
   $$('dialog').forEach((dialog) => {
     dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
     dialog.addEventListener('close', () => {
-      if (dialog.id === 'order') stopAuto();
+      if (dialog.id === 'go-dialog') stopAuto();
       const index = openStack.findIndex((item) => item.dialog === dialog);
       if (index > -1) {
         const [item] = openStack.splice(index, 1);
@@ -433,10 +460,9 @@
   const openQuickView = (id) => {
     const p = byId(id);
     if (!p) return;
-    const { settings } = state;
     const many = p.images.length > 1;
     const link = productLink(p);
-    const message = `شاهد هذه القطعة: ${p.name}\nالسعر: ${moneyText(p.price, settings.currency)}\n${link}`;
+    const message = `شاهد هذه القطعة: ${p.name}\nالسعر: ${moneyText(p.price)}\n${link}`;
     const options = [['المقاسات', p.sizes], ['الألوان', p.colors]].filter(([, list]) => list.length);
 
     $('#quick-view').innerHTML = `
@@ -451,13 +477,13 @@
         </div>
         <div class="qv__info">
           <h2 id="qv-name">${esc(p.name)}</h2>
-          ${priceHTML(p, settings, true)}
+          ${priceHTML(p, true)}
           ${p.description ? `<p class="qv__desc">${esc(p.description)}</p>` : ''}
           ${options.length ? `<dl class="qv__opts">${options.map(([title, list]) => `
             <dt>${title}</dt><dd>${list.map((item) => `<span class="chip">${esc(item)}</span>`).join('')}</dd>`).join('')}</dl>
-          <p class="qv__hint">تختار المقاس واللون وتتأكد من توفرهما في صفحة المنتج على SHEIN.</p>` : ''}
+          <p class="qv__hint">تختار المقاس واللون وتتأكد من توفرهما في صفحة المنتج على Shein.</p>` : ''}
           <div class="qv__actions">
-            <button type="button" class="btn btn--event" data-action="order" data-id="${esc(p.id)}">اطلب من SHEIN</button>
+            ${goLink(p)}
             <a class="btn btn--line" href="https://wa.me/?text=${encodeURIComponent(message)}" target="_blank" rel="noopener" aria-label="مشاركة عبر واتساب">${icon('share-2')}<span>واتساب</span></a>
             <button type="button" class="btn btn--line" data-action="toggle-wish" data-id="${esc(p.id)}" aria-pressed="${state.wish.includes(p.id)}" aria-label="حفظ في المفضلة">${icon('heart')}</button>
           </div>
@@ -480,7 +506,7 @@
     track.scrollTo({ left: -index * track.clientWidth, behavior: 'smooth' });
   };
 
-  /* -------------------------------------------------- نافذة التحويل الذكي */
+  /* ---------------------------------------------- نافذة التأكيد الاختيارية */
 
   let autoTimer;
 
@@ -490,37 +516,36 @@
   }
 
   const setAuto = (text, canCancel) => {
-    $('#order-auto-text').textContent = text;
-    $('#order-cancel').hidden = !canCancel;
+    $('#go-auto').hidden = !text;
+    $('#go-auto-text').textContent = text;
+    $('#go-cancel').hidden = !canCancel;
   };
 
-  const openOrder = (id) => {
-    const p = byId(id);
-    const url = p && safeUrl(p.affiliateUrl);
-    if (!url) { toast('رابط هذا المنتج غير متاح حالياً'); return; }
-
-    const go = $('#order-go');
-    go.href = url;
-    $('#order-product').textContent = p.name;
-    openDialog($('#order'));
-    go.focus({ preventScroll: true });
+  const openGo = (p) => {
+    const link = $('#go-link');
+    link.href = safeUrl(p.affiliateUrl);
+    $('#go-title').textContent = p.name;
+    $('#go-img').innerHTML = p.images[0] ? `<img src="${esc(imgUrl(p.images[0], 240))}" alt="" referrerpolicy="no-referrer">` : '';
+    openDialog($('#go-dialog'));
+    link.focus({ preventScroll: true });
 
     stopAuto();
     if (!state.settings.autoRedirect) { setAuto('', false); return; }
 
     let left = state.settings.autoRedirectSeconds;
-    const show = () => setAuto(`سننقلك تلقائياً خلال ${plural(left, ['ثانية', 'ثانيتين', 'ثوانٍ', 'ثانية'])}`, true);
+    const show = () => setAuto(`ننقلك تلقائياً خلال ${plural(left, ['ثانية', 'ثانيتين', 'ثوانٍ', 'ثانية'])}`, true);
     show();
     autoTimer = setInterval(() => {
       left -= 1;
       if (left > 0) { show(); return; }
-      go.click();
+      link.click();
     }, 1000);
   };
 
-  $('#order-go').addEventListener('click', () => {
+  $('#go-link').addEventListener('click', () => {
+    const wasAuto = autoTimer !== undefined;
     stopAuto();
-    setAuto('إذا لم تُفتح صفحة SHEIN، اضغط الزر أعلاه.', false);
+    if (wasAuto) setAuto('إذا لم تُفتح صفحة Shein، اضغط الزر أعلاه.', false);
   });
 
   /* ------------------------------------------ البحث والتصفية والترتيب */
@@ -603,9 +628,25 @@
     if (!url) return '';
     const parsed = new URL(url);
     if (/(^|\.)(wa\.me|whatsapp\.com)$/.test(parsed.hostname) && !parsed.searchParams.has('text')) {
-      parsed.searchParams.set('text', 'مرحباً، أبحث عن منتج في SHEIN:');
+      return `${parsed.href}${parsed.search ? '&' : '?'}text=${encodeURIComponent('مرحباً نَسَق، أبحث عن قطعة:')}`;
     }
     return parsed.href;
+  };
+
+  /** بانر images/hero-banner.webp إن وُجد، وإلا ثلاث قطع مصطفّة على الشاشات الكبيرة */
+  const renderHeroMedia = () => {
+    const box = $('#hero-media');
+    const picks = [...state.products].filter((p) => p.images[0])
+      .sort((a, b) => b.isEvent - a.isEvent || b.popularity - a.popularity).slice(0, 3);
+    if (picks.length === 3 && window.matchMedia('(min-width: 900px)').matches) {
+      box.innerHTML = `<div class="lineup">${picks.map((p) => `
+        <button type="button" data-action="quick-view" data-id="${esc(p.id)}" aria-label="معاينة ${esc(p.name)}"><img src="${esc(imgUrl(p.images[0], 400, 1.9))}" alt="" referrerpolicy="no-referrer"></button>`).join('')}</div>`;
+    }
+    const banner = new Image();
+    banner.className = 'banner';
+    banner.alt = '';
+    banner.onload = () => box.replaceChildren(banner);
+    banner.src = BANNER_URL;
   };
 
   const applySettings = () => {
@@ -614,23 +655,21 @@
       const value = s[el.dataset.bind];
       if (value !== undefined && el.textContent !== value) el.textContent = value;
     });
-    if (s.storeName !== DEFAULT_SETTINGS.storeName) document.title = `${s.storeName} | قطع مختارة من SHEIN`;
+    document.title = [s.storeName, s.storeNameEn].filter(Boolean).join(' | ');
 
-    $$('[data-needs-code]').forEach((el) => { el.hidden = !s.couponCode; });
-    $$('[data-code-how]').forEach((el) => {
-      el.textContent = s.couponMethod === 'search'
-        ? 'الصق الكود في خانة البحث داخل SHEIN قبل إتمام الطلب.'
-        : 'الصق الكود في خانة الكوبون عند الدفع في SHEIN.';
+    $$('#trust li').forEach((li, i) => {
+      li.hidden = !s.trustPoints[i];
+      $('span', li).textContent = s.trustPoints[i] || '';
     });
-
-    if (s.heroImage && s.heroImage !== DEFAULT_SETTINGS.heroImage) $('#hero-img').src = imgUrl(s.heroImage, 900, 10 / 9);
+    $('#trust').hidden = !s.trustPoints.length;
 
     const contact = contactHref(s.contactUrl);
     $$('[data-contact]').forEach((el) => {
-      el.hidden = !contact && !isDemo();
+      el.hidden = !contact;
       if (contact) { el.href = contact; el.target = '_blank'; el.rel = 'noopener'; }
     });
     $('#demo-note').hidden = !isDemo();
+    renderHeroMedia();
   };
 
   let clock;
@@ -639,14 +678,12 @@
     $('#event-bar').hidden = true;
     $$('[data-event-only]').forEach((el) => { el.hidden = true; });
     $('#hero-cta').textContent = 'تصفّح المنتجات';
-    $('#hero-cta').classList.remove('btn--event');
   };
 
   const startClock = () => {
     const end = Date.parse(state.settings.eventEnd);
     if (!isEventActive(state.settings)) { endEvent(); return; }
     if (Number.isNaN(end)) return;
-    const cells = Object.fromEntries($$('[data-t]').map((el) => [el.dataset.t, el]));
     const tick = () => {
       const left = Math.floor((end - Date.now()) / 1000);
       if (left <= 0) {
@@ -656,8 +693,10 @@
         renderGrid();
         return;
       }
-      const parts = { d: Math.floor(left / 86400), h: Math.floor(left / 3600) % 24, m: Math.floor(left / 60) % 60, s: left % 60 };
-      Object.entries(parts).forEach(([key, value]) => { cells[key].textContent = String(value).padStart(2, '0'); });
+      const days = Math.floor(left / 86400);
+      const parts = [Math.floor(left / 3600) % 24, Math.floor(left / 60) % 60, left % 60];
+      $('#timer-days').textContent = days ? plural(days, ['يوم', 'يومان', 'أيام', 'يوماً']) : '';
+      $('#timer-clock').textContent = parts.map((n) => String(n).padStart(2, '0')).join(':');
     };
     tick();
     $('#timer').hidden = false;
@@ -667,17 +706,18 @@
   /* -------------------------------------------------------- أحداث الصفحة */
 
   const ACTIONS = {
-    'copy-code': async () => {
-      const done = await copyText(state.settings.couponCode);
-      toast(done ? 'تم نسخ كود الخصم!' : `انسخ الكود يدوياً: ${state.settings.couponCode}`);
-    },
     'quick-view': (el) => openQuickView(el.dataset.id),
     'toggle-wish': (el) => toggleWish(el.dataset.id),
-    order: (el) => openOrder(el.dataset.id),
+    go: (el, event) => {
+      // في الوضع المباشر يعمل الرابط كما هو بدون أي تدخل
+      if (state.settings.goMode !== 'confirm') return;
+      event.preventDefault();
+      openGo(byId(el.dataset.id));
+    },
     thumb: (el) => showImage(Number(el.dataset.index)),
     'open-wishlist': () => { renderWishlist(); openDialog($('#wishlist')); },
     close: (el) => el.closest('dialog').close(),
-    'cancel-auto': () => { stopAuto(); setAuto('أوقفنا التحويل التلقائي. انتقل متى شئت.', false); },
+    'cancel-auto': () => { stopAuto(); setAuto('', false); },
     category: (el) => {
       setCategory(el.dataset.key);
       if ($('#products').getBoundingClientRect().top < 0) $('#products').scrollIntoView();
@@ -691,12 +731,7 @@
 
   document.addEventListener('click', (event) => {
     const el = event.target.closest('[data-action]');
-    if (el && ACTIONS[el.dataset.action]) { ACTIONS[el.dataset.action](el); return; }
-    const contact = event.target.closest('[data-contact]');
-    if (contact && contact.getAttribute('href') === '#') {
-      event.preventDefault();
-      toast('أضف رابط التواصل من لوحة الإدارة');
-    }
+    if (el && ACTIONS[el.dataset.action]) ACTIONS[el.dataset.action](el, event);
   });
 
   $('#search').addEventListener('input', (event) => {

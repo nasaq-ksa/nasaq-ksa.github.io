@@ -1,18 +1,18 @@
 /* ==========================================================================
-   لوحة الإدارة: تعديل المنتجات والإعدادات محلياً ثم تصدير products.json
+   إدارة نَسَق: تعديل المنتجات والإعدادات محلياً ثم تصدير products.json
    لا ترسل أي بيانات إلى أي خادم. المسودة تُحفظ في متصفحك فقط.
    ========================================================================== */
 (() => {
   'use strict';
 
   const {
-    $, $$, icon, esc, safeUrl, toNumber, toList, plural, money, discountOf, imgUrl, cardHTML,
-    normalizeProduct, normalizeData, loadData, toast, copyText, CATEGORIES, CURRENCIES, DEFAULT_SETTINGS
+    $, $$, icon, esc, safeUrl, toNumber, toList, fold, plural, money, discountOf, imgUrl, cardHTML,
+    normalizeProduct, normalizeData, loadData, toast, copyText, CATEGORIES, DEFAULT_SETTINGS
   } = window.StoreKit;
 
-  const DRAFT_KEY = 'shein-store-admin-draft';
-  const PASS_KEY = 'shein-store-admin-pass';
-  const SAMPLE_CODE = 'SH2026';
+  const DRAFT_KEY = 'nasaq-admin-draft';
+  const PASS_KEY = 'nasaq-admin-pass';
+  const REPO_FALLBACK = 'https://github.com/nasaq-ksa/nasaq-ksa.github.io/edit/main/data/products.json';
 
   let data = { settings: { ...DEFAULT_SETTINGS }, products: [] };
   let published = '';
@@ -31,7 +31,7 @@
      لا يمكن لأحد تغيير المتجر المنشور من هذه الصفحة. */
 
   const hash = async (text) => {
-    const input = `shein-store:${text}`;
+    const input = `nasaq:${text}`;
     if (window.crypto?.subtle) {
       const buffer = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(input));
       return [...new Uint8Array(buffer)].map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -88,8 +88,7 @@
   const refreshStatus = () => {
     const changed = toJSON() !== published;
     $('#status').textContent = changed ? 'تعديلات لم تُنشر' : 'مطابق للمنشور';
-    $('#status').style.color = changed ? 'var(--event-dark)' : 'var(--soft)';
-    $('#status').style.fontWeight = changed ? '700' : '400';
+    $('#status').classList.toggle('is-changed', changed);
     return changed;
   };
 
@@ -108,20 +107,37 @@
     refreshStatus();
   };
 
+  /* -------------------------------------------------------- فحص رابط المنتج */
+
+  const firstLink = (text) => safeUrl((String(text).match(/https?:\/\/[^\s"'<>]+/) || [text])[0]);
+
+  /** يعيد سبب التنبيه، أو نصاً فارغاً إن بدا الرابط رابط إحالة سليماً */
+  const linkIssue = (value) => {
+    const clean = safeUrl(value);
+    if (!clean) return 'لا يوجد رابط.';
+    const url = new URL(clean);
+    if (!/shein/i.test(clean)) return 'الرابط لا يشير إلى Shein.';
+    if (!url.pathname.replace(/\/(ar|en)?\/?$/, '') && !url.search) return 'الرابط يفتح الصفحة الرئيسية وليس المنتج.';
+    if (/-p-\d+/.test(url.pathname) && !url.search) return 'يبدو رابط منتج عادياً بلا إحالة، وقد لا تُحتسب لك عمولة منه.';
+    return '';
+  };
+
   /* --------------------------------------------------------- قائمة المنتجات */
 
   const renderList = () => {
-    const { products, settings } = data;
+    const { products } = data;
     $('#list-count').textContent = products.length ? plural(products.length, ['منتج واحد', 'منتجان', 'منتجات', 'منتجاً']) : '';
     $('#list').innerHTML = products.length ? products.map((p) => {
       const off = discountOf(p);
       const id = esc(p.id);
+      const issue = linkIssue(p.affiliateUrl);
       return `
         <article class="row">
           <div class="row__img">${p.images[0] ? `<img src="${esc(imgUrl(p.images[0], 150))}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}</div>
           <div style="min-width:0">
             <h3 class="row__name">${esc(p.name)}</h3>
-            <p class="row__meta">${money(p.price, settings.currency)}${off ? `، خصم ${off}%` : ''}، ${CATEGORIES[p.category]}${p.demo ? '، <b>منتج تجريبي</b>' : ''}</p>
+            <p class="row__meta">${money(p.price)}${off ? `، خصم ${off}%` : ''}، ${CATEGORIES[p.category]}</p>
+            ${p.demo ? '<p class="row__warn">منتج تجريبي</p>' : issue ? `<p class="row__warn">${issue}</p>` : ''}
           </div>
           <div class="row__acts">
             <button type="button" class="icon-btn" data-do="edit" data-id="${id}" aria-label="تعديل ${esc(p.name)}">${icon('pencil')}</button>
@@ -130,23 +146,13 @@
           </div>
         </article>`;
     }).join('') : `
-      <div class="empty"><b>لا توجد منتجات بعد</b><p>أضف أول منتج برابط الإحالة الخاص بك، أو استورد ملف products.json موجوداً.</p></div>`;
+      <div class="empty"><b>لا توجد منتجات بعد</b><p>أضف أول منتج برابطه المباشر من Shein، أو استورد ملف products.json موجوداً.</p></div>`;
   };
 
   /* ------------------------------------------------------------ محرر المنتج */
 
   const form = $('#editor-view');
   const field = (name) => form.elements[name];
-
-  const firstLink = (text) => safeUrl((String(text).match(/https?:\/\/[^\s"'<>]+/) || [text])[0]);
-
-  /** رابط الصفحة الرئيسية لا يحمل أي إحالة، لذلك ننبّه إليه */
-  const isBareLink = (url) => {
-    const clean = safeUrl(url);
-    if (!clean) return true;
-    const parsed = new URL(clean);
-    return parsed.pathname.replace(/\/$/, '') === '' && !parsed.search;
-  };
 
   const readForm = () => {
     const previous = data.products.find((p) => p.id === editingId);
@@ -167,15 +173,19 @@
       keywords: field('keywords').value,
       popularity: Math.min(100, toNumber(field('popularity').value))
     });
-    // يصبح المنتج حقيقياً بمجرد وضع رابط إحالة فعلي
-    if (!isBareLink(product.affiliateUrl)) delete product.demo;
+    // يصبح المنتج حقيقياً بمجرد وضع رابط يفتح منتجاً في Shein
+    if (product.demo && product.affiliateUrl && product.affiliateUrl !== previous.affiliateUrl) delete product.demo;
     return product;
   };
 
   const renderPreview = () => {
     const p = readForm();
     $('#preview').innerHTML = cardHTML({ ...p, name: p.name || 'اسم المنتج' }, data.settings, { eager: true });
-    $$('#preview button').forEach((b) => { b.tabIndex = -1; });
+    $$('#preview button, #preview a').forEach((el) => { el.tabIndex = -1; });
+    const typed = field('affiliateUrl').value.trim();
+    const issue = typed ? linkIssue(p.affiliateUrl) : '';
+    $('#link-hint').textContent = issue;
+    $('#link-hint').hidden = !issue;
   };
 
   const openEditor = (id) => {
@@ -195,6 +205,7 @@
     }
     $('#list-view').hidden = true;
     form.hidden = false;
+    $('.more', form).open = false;
     renderPreview();
     window.scrollTo({ top: 0, behavior: 'instant' });
   };
@@ -209,7 +220,7 @@
   const validate = (p) => {
     const badImage = p.images.find((url) => !safeUrl(url));
     const errors = {
-      affiliateUrl: p.affiliateUrl ? '' : 'الصق رابط الإحالة كاملاً.',
+      affiliateUrl: p.affiliateUrl ? '' : 'الصق رابط المنتج كاملاً.',
       name: p.name ? '' : 'اكتب اسم المنتج.',
       price: p.price > 0 ? '' : 'اكتب سعراً أكبر من صفر.',
       oldPrice: p.oldPrice && p.oldPrice <= p.price ? 'السعر القديم يجب أن يكون أعلى من الحالي، أو اتركه فارغاً.' : '',
@@ -263,7 +274,8 @@
   const toContactUrl = (value) => {
     const text = String(value).trim();
     if (!text) return '';
-    const digits = text.replace(/[\s()+-]/g, '').replace(/^00/, '');
+    const digits = text.replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+      .replace(/[\s()+-]/g, '').replace(/^00/, '').replace(/^0?(5\d{8})$/, '966$1');
     if (/^\d{8,15}$/.test(digits)) return `https://wa.me/${digits}`;
     if (/^@[\w.]+$/.test(text)) return `https://www.instagram.com/${text.slice(1)}/`;
     return safeUrl(text) || safeUrl(`https://${text}`);
@@ -275,8 +287,10 @@
       const value = data.settings[el.name];
       if (el.type === 'checkbox') el.checked = Boolean(value);
       else if (el.type === 'datetime-local') el.value = toLocalInput(value);
+      else if (Array.isArray(value)) el.value = value.join('\n');
       else el.value = value ?? '';
     });
+    $('#auto-fields').hidden = data.settings.goMode !== 'confirm';
   };
 
   settingsForm.addEventListener('submit', (event) => event.preventDefault());
@@ -287,15 +301,17 @@
     if (el.type === 'checkbox') value = el.checked;
     else if (el.type === 'datetime-local') value = value ? new Date(value).toISOString() : '';
     else if (el.name === 'autoRedirectSeconds') value = Number(value);
+    else if (el.name === 'trustPoints') value = value.split('\n').map((line) => line.trim()).filter(Boolean).slice(0, 3);
     else value = value.trim();
     if (el.name === 'contactUrl') {
       const link = toContactUrl(value);
-      fieldError(el.closest('.field'), value && !link ? 'اكتب رقماً مع رمز الدولة أو رابطاً صالحاً.' : '');
+      fieldError(el.closest('.field'), value && !link ? 'اكتب الرقم بصيغة 9665XXXXXXXX أو رابط حسابك.' : '');
       if (value && !link) return;
       value = link;
       el.value = link;
     }
     data.settings[el.name] = value;
+    if (el.name === 'goMode') $('#auto-fields').hidden = value !== 'confirm';
     commit();
     renderList();
     renderPublish();
@@ -306,63 +322,31 @@
 
   const githubEditUrl = () => {
     const match = location.hostname.match(/^([\w-]+)\.github\.io$/i);
-    if (!match) return '';
+    if (!match) return REPO_FALLBACK;
     const parts = location.pathname.split('/').filter(Boolean);
     const repo = parts.length > 1 ? parts[0] : `${match[1]}.github.io`;
     return `https://github.com/${match[1]}/${repo}/edit/main/data/products.json`;
   };
 
-  const siteRoot = () => new URL('./', location.href).href;
-
-  const ogTags = () => {
-    const s = data.settings;
-    const title = `${s.storeName} | قطع مختارة من SHEIN${s.couponCode ? ' مع كود خصم' : ''}`;
-    const online = location.protocol.startsWith('http');
-    let image = 'https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=1200&h=630&fit=crop&q=70&fm=jpg';
-    if (s.heroImage !== DEFAULT_SETTINGS.heroImage && safeUrl(s.heroImage)) image = imgUrl(s.heroImage, 1200, 630 / 1200).replace('auto=format', 'fm=jpg');
-    return [
-      `<title>${esc(title)}</title>`,
-      `<meta name="description" content="${esc(s.heroText)}">`,
-      '<meta property="og:type" content="website">',
-      '<meta property="og:locale" content="ar_AR">',
-      `<meta property="og:site_name" content="${esc(s.storeName)}">`,
-      `<meta property="og:title" content="${esc(title)}">`,
-      `<meta property="og:description" content="${esc(s.heroText)}">`,
-      online ? `<meta property="og:url" content="${esc(siteRoot())}">` : '',
-      `<meta property="og:image" content="${esc(image)}">`,
-      '<meta property="og:image:width" content="1200">',
-      '<meta property="og:image:height" content="630">',
-      '<meta name="twitter:card" content="summary_large_image">'
-    ].filter(Boolean).join('\n');
-  };
-
   const checks = () => {
     const s = data.settings;
     const demo = data.products.filter((p) => p.demo).length;
-    const bare = data.products.filter((p) => !p.demo && isBareLink(p.affiliateUrl)).length;
-    const foreign = data.products.filter((p) => !p.demo && !isBareLink(p.affiliateUrl) && !/shein/i.test(p.affiliateUrl)).length;
+    const real = data.products.filter((p) => !p.demo);
+    const weak = real.filter((p) => linkIssue(p.affiliateUrl));
     const ended = s.eventEnd && Date.parse(s.eventEnd) < Date.now();
     return [
-      [s.storeName && s.storeName !== DEFAULT_SETTINGS.storeName, 'اسم المتجر', 'ما زال الاسم المؤقت «مختارات». غيّره إن كان لديك اسم آخر.'],
-      [s.couponCode !== SAMPLE_CODE, 'كود الخصم', `الكود ${SAMPLE_CODE} مثال فقط ولن يعمل مع المشترين. ضع كودك أو اترك الخانة فارغة.`],
-      [Boolean(s.contactUrl), 'رابط التواصل', 'أضف رقم واتساب أو حساب إنستغرام ليظهر زر التواصل.'],
-      [!ended, 'موعد الحدث', 'انتهى الموعد المحدد، لذلك لا يظهر شريط الحدث في المتجر.'],
+      [fold(s.storeName).includes('نسق'), 'اسم المتجر نَسَق', `الاسم الحالي «${s.storeName}». أعده إلى نَسَق من الإعدادات.`],
       [demo === 0, 'منتجات حقيقية', `${plural(demo, ['منتج تجريبي واحد', 'منتجان تجريبيان', 'منتجات تجريبية', 'منتجاً تجريبياً'])} في القائمة. عدّلها أو احذفها، وسيختفي تنويه النسخة التجريبية من المتجر.`],
-      [bare === 0, 'روابط الإحالة', 'بعض المنتجات تشير إلى الصفحة الرئيسية فقط، ولن تُحتسب لك عمولة منها.'],
-      [foreign === 0, 'وجهة الروابط', 'بعض الروابط لا تحتوي على اسم SHEIN. تأكد أنها روابط إحالة صحيحة.']
+      [real.length > 0 && !weak.length, 'رابط إحالة لكل منتج', weak.length ? `راجع روابط: ${weak.map((p) => p.name).join('، ')}.` : 'أضف أول منتج برابطه المباشر من Shein.'],
+      [!ended, 'موعد الحدث', 'انتهى الموعد المحدد، لذلك لا يظهر شريط الحدث في المتجر.'],
+      [Boolean(s.contactUrl), 'رابط التواصل', 'أضف رقم واتساب بصيغة 9665XXXXXXXX أو حساب إنستغرام ليظهر زر التواصل.']
     ];
   };
 
   const renderPublish = () => {
     $('#ready').innerHTML = checks().map(([ok, title, help]) => `
       <li class="${ok ? 'ok' : 'bad'}">${icon(ok ? 'circle-check' : 'circle-alert')}<span>${title}${ok ? '' : `<small>${esc(help)}</small>`}</span></li>`).join('');
-    $('#og').value = ogTags();
-    const link = githubEditUrl();
-    $('#gh-link').hidden = !link;
-    if (link) {
-      $('#gh-link').href = link;
-      $('#gh-help').textContent = 'افتح الملف من الزر، ثم حدد المحتوى القديم كله والصق الجديد مكانه.';
-    }
+    $('#gh-link').href = githubEditUrl();
   };
 
   /* -------------------------------------------------------------- الاستيراد */
@@ -415,9 +399,6 @@
     'copy-json': async () => {
       toast(await copyText(toJSON()) ? 'نُسخ محتوى products.json' : 'تعذّر النسخ. استخدم زر التحميل.');
     },
-    'copy-og': async () => {
-      toast(await copyText($('#og').value) ? 'نُسخت الوسوم' : 'تعذّر النسخ. حدد النص وانسخه يدوياً.');
-    },
     download: () => {
       const url = URL.createObjectURL(new Blob([toJSON()], { type: 'application/json' }));
       const link = document.createElement('a');
@@ -456,7 +437,6 @@
 
   async function init() {
     field('category').innerHTML = Object.entries(CATEGORIES).map(([key, label]) => `<option value="${key}">${label}</option>`).join('');
-    settingsForm.elements.currency.innerHTML = Object.entries(CURRENCIES).map(([key, cur]) => `<option value="${key}">${cur.label} (${cur.symbol})</option>`).join('');
 
     let loaded = false;
     try {
@@ -476,7 +456,7 @@
         store.remove(DRAFT_KEY);
       }
     }
-    $('#load-note').hidden = loaded || Boolean(draft);
+    $('#load-note').hidden = loaded || data.products.length > 0;
     renderAll();
   }
 
