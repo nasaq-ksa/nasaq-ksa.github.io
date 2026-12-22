@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <!-- بداية وسوم المشاركة: يمكن توليدها من admin.html ثم لصقها هنا -->
+  <title>مختارات | قطع مختارة من SHEIN مع كود خصم</title>
+  <meta name="description" content="قطع مختارة من SHEIN: أزياء نسائية ورجالية وإكسسوارات وحقائب ومنزل، مع كود خصم تستخدمه عند الشراء من موقع SHEIN الرسمي.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_AR">
+  <meta property="og:site_name" content="مختارات">
+  <meta property="og:title" content="مختارات | قطع مختارة من SHEIN مع كود خصم">
+  <meta property="og:description" content="تصفّح القطع المختارة، انسخ الكود، وأكمل طلبك من موقع SHEIN الرسمي.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=1200&amp;h=630&amp;fit=crop&amp;q=70&amp;fm=jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- نهاية وسوم المشاركة -->
+
+  <meta name="theme-color" content="#111111">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M10 2h12l6 7v21H4V9z' fill='%23111'/%3E%3Ccircle cx='16' cy='9' r='2.4' fill='%23fff'/%3E%3Cpath d='M9 18h14M9 23h9' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Tailwind للمسات التنسيق المساعدة؛ المكوّنات الأساسية في style.css حتى تظهر الصفحة فوراً ولو تأخر الـ CDN -->
+  <script defer src="https://cdn.tailwindcss.com/3.4.17" onload="tailwind.config={corePlugins:{preflight:false},theme:{extend:{colors:{ink:'#111111',mist:'#F7F7F7',event:'#E53935'}}}}"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#products">تخطَّ إلى المنتجات</a>
+
+  <!-- شريط الحدث -->
+  <aside class="event-bar" id="event-bar" aria-label="عرض الحدث">
+    <div class="wrap event-bar__in">
+      <p class="event-bar__text">
+        <strong data-bind="eventTitle">حدث شركاء SHEIN</strong>
+        <span data-bind="eventText">عروض حصرية لفترة محدودة</span>
+      </p>
+      <div class="timer" id="timer" role="timer" aria-label="الوقت المتبقي على انتهاء الحدث" hidden>
+        <span class="timer__cell"><b data-t="d">00</b><i>يوم</i></span>
+        <span class="timer__cell"><b data-t="h">00</b><i>ساعة</i></span>
+        <span class="timer__cell"><b data-t="m">00</b><i>دقيقة</i></span>
+        <span class="timer__cell"><b data-t="s">00</b><i>ثانية</i></span>
+      </div>
+      <button type="button" class="btn btn--event event-bar__copy" data-action="copy-code" data-needs-code>
+        <svg class="icon"><use href="#i-copy"/></svg>
+        <span>انسخ الكود <bdi data-bind="couponCode">SH2026</bdi></span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- الترويسة -->
+  <header class="site-header">
+    <div class="wrap site-header__in">
+      <a class="logo" href="./" data-bind="storeName">مختارات</a>
+      <label class="search" for="search">
+        <svg class="icon"><use href="#i-search"/></svg>
+        <span class="sr-only">ابحث في المنتجات</span>
+        <input id="search" type="search" placeholder="ابحث عن فستان، حقيبة…" autocomplete="off" enterkeyhint="search">
+      </label>
+      <button type="button" class="icon-btn" data-action="open-wishlist" aria-label="المفضلة">
+        <svg class="icon"><use href="#i-heart"/></svg>
+        <span class="count" data-wish-count hidden>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- الواجهة -->
+    <section class="hero wrap" id="home">
+      <div class="hero__text">
+        <h1 data-bind="heroTitle">اخترنا لك من SHEIN ما يستحق</h1>
+        <p data-bind="heroText">تصفّح القطع المختارة، انسخ الكود، وأكمل طلبك من موقع SHEIN الرسمي.</p>
+        <button type="button" class="btn btn--event" data-action="show-event" id="hero-cta">تسوّق عروض الحدث</button>
+      </div>
+      <div class="hero__media">
+        <img id="hero-img" src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=900&amp;h=1000&amp;fit=crop&amp;q=70&amp;auto=format" width="900" height="1000" alt="" fetchpriority="high" referrerpolicy="no-referrer">
+        <button type="button" class="hangtag hero__tag" data-action="copy-code" data-needs-code aria-label="انسخ كود الخصم">
+          <span class="hangtag__body">
+            <span class="hangtag__note" data-bind="couponText">خصم إضافي 15%</span>
+            <bdi class="hangtag__code" data-bind="couponCode">SH2026</bdi>
+            <span class="hangtag__hint">اضغط لنسخ الكود</span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- المنتجات -->
+    <section id="products" aria-label="المنتجات">
+      <nav class="cats" aria-label="التصنيفات">
+        <div class="wrap cats__in" id="cats"></div>
+      </nav>
+
+      <div class="wrap">
+        <p class="demo-note" id="demo-note" hidden>هذه نسخة تجريبية: المنتجات والأسعار وكود الخصم أمثلة للعرض فقط.</p>
+
+        <div class="toolbar">
+          <p id="result-count" aria-live="polite" class="text-sm">&nbsp;</p>
+          <label class="sort" for="sort">
+            <span>الترتيب</span>
+            <select id="sort">
+              <option value="new">الأحدث</option>
+              <option value="price">الأقل سعراً</option>
+              <option value="discount">الأعلى خصماً</option>
+              <option value="popular">الأكثر طلباً</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="grid-products" id="grid" aria-busy="true"></div>
+
+        <p class="fine-print">الأسعار تقريبية وقت الإضافة، والسعر النهائي هو ما يظهر في موقع SHEIN. الروابط في هذه الصفحة روابط تسويق بالعمولة.</p>
+      </div>
+    </section>
+
+    <!-- خطوات الطلب -->
+    <section class="steps">
+      <div class="wrap">
+        <h2>كيف تطلب</h2>
+        <ol class="steps__list">
+          <li><b>اختر القطعة</b><span>افتح المعاينة وراجع المقاسات والألوان.</span></li>
+          <li data-needs-code><b>انسخ الكود</b><span data-code-how>ستجده أمامك قبل الانتقال إلى SHEIN.</span></li>
+          <li><b>أكمل الطلب في SHEIN</b><span>الدفع والشحن والإرجاع كلها عبر موقع SHEIN الرسمي.</span></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap grid gap-6 md:grid-cols-3">
+      <div>
+        <p class="logo logo--footer" data-bind="storeName">مختارات</p>
+        <p class="mt-2 text-sm"><a href="#" class="link" data-contact hidden>تواصل معنا</a></p>
+      </div>
+      <div class="site-footer__legal md:col-span-2">
+        <h2>تنويه</h2>
+        <p>هذا الموقع شريك تسويق بالعمولة مستقل، وليس موقعاً رسمياً لـ SHEIN ولا تديره شركة SHEIN. قد نحصل على عمولة عند الشراء عبر روابطنا أو باستخدام الكود، دون أي تكلفة إضافية عليك.</p>
+        <p>لا نبيع المنتجات ولا نستلم أي مدفوعات. تتم عمليات الدفع والشحن والإرجاع وخدمة العملاء مباشرة عبر موقع SHEIN الرسمي ووفق شروطه. اسم SHEIN وعلامته التجارية ملك لأصحابها.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- زر التواصل العائم -->
+  <a class="contact-fab" id="contact-fab" href="#" data-contact hidden>
+    <svg class="icon"><use href="#i-message-circle"/></svg>
+    <span data-bind="contactLabel">اسأل عن منتج</span>
+  </a>
+
+  <!-- شريط التنقل السفلي للجوال -->
+  <nav class="bottom-nav" aria-label="التنقل السريع">
+    <button type="button" data-action="go-home"><svg class="icon"><use href="#i-house"/></svg><span>الرئيسية</span></button>
+    <button type="button" data-action="show-event" data-event-only><svg class="icon"><use href="#i-tag"/></svg><span>العروض</span></button>
+    <button type="button" data-action="focus-search"><svg class="icon"><use href="#i-search"/></svg><span>بحث</span></button>
+    <button type="button" data-action="open-wishlist"><svg class="icon"><use href="#i-heart"/></svg><span>المفضلة</span><span class="count" data-wish-count hidden>0</span></button>
+  </nav>
+
+  <!-- المعاينة السريعة -->
+  <dialog class="sheet sheet--wide" id="quick-view" aria-labelledby="qv-name"></dialog>
+
+  <!-- نافذة التحويل إلى SHEIN -->
+  <dialog class="sheet sheet--order" id="order" aria-labelledby="order-title">
+    <div class="sheet__in order">
+      <button type="button" class="icon-btn sheet__close" data-action="close" aria-label="إغلاق"><svg class="icon"><use href="#i-x"/></svg></button>
+      <svg class="icon order__icon"><use href="#i-shopping-bag"/></svg>
+      <h2 id="order-title">جاري تحويلك لإتمام الشراء الآمن من موقع SHEIN الرسمي</h2>
+      <p class="order__product" id="order-product"></p>
+
+      <div class="hangtag hangtag--flat" data-needs-code>
+        <div class="hangtag__body">
+          <span class="hangtag__note" data-bind="couponText">خصم إضافي 15%</span>
+          <bdi class="hangtag__code" data-bind="couponCode">SH2026</bdi>
+          <button type="button" class="btn btn--line" data-action="copy-code"><svg class="icon"><use href="#i-copy"/></svg><span>نسخ الكود</span></button>
+        </div>
+      </div>
+      <p class="order__how" data-needs-code data-code-how></p>
+
+      <a class="btn btn--event btn--block" id="order-go" href="#" target="_blank" rel="noopener noreferrer sponsored">
+        <span>الانتقال إلى SHEIN الآن</span><svg class="icon"><use href="#i-external-link"/></svg>
+      </a>
+      <div class="order__auto" id="order-auto">
+        <span id="order-auto-text" aria-live="polite"></span>
+        <button type="button" class="link" data-action="cancel-auto" id="order-cancel">إيقاف التحويل التلقائي</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- درج المفضلة -->
+  <dialog class="drawer" id="wishlist" aria-labelledby="wish-title">
+    <div class="drawer__in">
+      <header class="drawer__head">
+        <h2 id="wish-title">المفضلة <span class="drawer__n" data-wish-count hidden>0</span></h2>
+        <button type="button" class="icon-btn" data-action="close" aria-label="إغلاق"><svg class="icon"><use href="#i-x"/></svg></button>
+      </header>
+      <div class="drawer__body" id="wish-list"></div>
+      <footer class="drawer__foot" data-needs-code>
+        <span>كود الخصم <bdi class="font-black" data-bind="couponCode">SH2026</bdi></span>
+        <button type="button" class="btn btn--line" data-action="copy-code"><svg class="icon"><use href="#i-copy"/></svg><span>نسخ الكود</span></button>
+      </footer>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><p style="padding:24px;text-align:center">يحتاج هذا الموقع إلى تفعيل JavaScript لعرض المنتجات.</p></noscript>
+</body>
+</html>

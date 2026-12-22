@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>إدارة المتجر</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M10 2h12l6 7v21H4V9z' fill='%23111'/%3E%3Ccircle cx='16' cy='9' r='2.4' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="https://cdn.tailwindcss.com/3.4.17" onload="tailwind.config={corePlugins:{preflight:false},theme:{extend:{colors:{ink:'#111111',mist:'#F7F7F7',event:'#E53935'}}}}"></script>
+  <script defer src="js/app.js"></script>
+  <script defer src="js/admin.js"></script>
+</head>
+<body class="admin" style="--nav-h:0px">
+
+  <!-- شاشة القفل -->
+  <main class="wrap" id="lock" hidden>
+    <form class="panel" id="lock-form" style="max-width:420px;margin:12vh auto 0">
+      <svg class="icon" style="width:30px;height:30px"><use href="#i-lock"/></svg>
+      <h1 id="lock-title" style="font-size:24px;font-weight:900;margin-top:8px"></h1>
+      <p id="lock-text" style="color:var(--soft);font-size:15px;margin:6px 0 16px"></p>
+      <label class="field" id="lock-field">
+        <span>كلمة المرور</span>
+        <input type="password" id="lock-input" minlength="4" required autocomplete="current-password">
+      </label>
+      <button class="btn btn--block" style="margin-top:14px" id="lock-submit">دخول</button>
+      <button type="button" class="link" id="lock-reset" style="margin-top:14px;min-height:44px;font-size:14px" hidden>نسيت كلمة المرور؟ ابدأ من جديد على هذا الجهاز</button>
+    </form>
+  </main>
+
+  <div id="app" hidden>
+    <header class="site-header">
+      <div class="wrap site-header__in">
+        <h1 class="logo" style="font-size:20px">إدارة المتجر</h1>
+        <span id="status" class="text-sm" style="margin-inline-start:auto;color:var(--soft);font-size:13px"></span>
+        <a class="btn btn--line" style="min-height:42px;padding-inline:14px;font-size:14px" href="index.html" target="_blank"><svg class="icon"><use href="#i-eye"/></svg><span>المتجر</span></a>
+      </div>
+      <nav class="wrap admin-tabs" aria-label="أقسام الإدارة">
+        <button type="button" class="cat" data-tab="products" aria-pressed="true">المنتجات</button>
+        <button type="button" class="cat" data-tab="settings" aria-pressed="false">إعدادات المتجر</button>
+        <button type="button" class="cat" data-tab="publish" aria-pressed="false">النشر</button>
+      </nav>
+    </header>
+
+    <main class="wrap" style="padding-block:16px 80px">
+      <div class="panel" id="draft-note" style="margin-bottom:12px" hidden>
+        <p style="font-size:15px"><b>لديك تعديلات محفوظة على هذا الجهاز لم تُنشر بعد.</b> تتابع الآن من حيث توقفت.</p>
+        <button type="button" class="link" data-do="discard-draft" style="min-height:44px;font-size:14px;font-weight:700">تجاهل التعديلات والعودة إلى النسخة المنشورة</button>
+      </div>
+      <div class="panel" id="load-note" style="margin-bottom:12px" hidden>
+        <p style="font-size:15px"><b>لم نتمكن من قراءة ملف المنتجات تلقائياً.</b> استورد ملف products.json من جهازك للمتابعة، أو ابدأ بإضافة منتج جديد.</p>
+      </div>
+
+      <!-- المنتجات -->
+      <section data-panel="products">
+        <div id="list-view" class="panel">
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <button type="button" class="btn" data-do="new"><svg class="icon"><use href="#i-plus"/></svg><span>منتج جديد</span></button>
+            <button type="button" class="btn btn--line" data-do="import"><svg class="icon"><use href="#i-upload"/></svg><span>استيراد products.json</span></button>
+            <input type="file" id="import-file" accept=".json,application/json" hidden>
+          </div>
+          <p id="list-count" style="margin-top:16px;color:var(--soft);font-size:14px"></p>
+          <div id="list"></div>
+        </div>
+
+        <form id="editor-view" class="panel" novalidate hidden>
+          <h2 id="editor-title" style="font-size:22px;font-weight:900;margin-bottom:16px"></h2>
+          <div class="editor">
+            <div class="editor__preview">
+              <p class="field-label">المعاينة</p>
+              <div id="preview"></div>
+            </div>
+            <div style="display:grid;gap:18px;min-width:0">
+              <label class="field"><span>رابط الإحالة من SHEIN</span>
+                <input name="affiliateUrl" class="ltr" inputmode="url" placeholder="https://" autocomplete="off">
+                <small>الصق الرابط أو رسالة المشاركة كاملة وسنستخرج الرابط منها.</small></label>
+              <label class="field"><span>اسم المنتج</span><input name="name" maxlength="120" autocomplete="off"></label>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                <label class="field"><span>السعر الحالي</span><input name="price" inputmode="decimal" autocomplete="off"></label>
+                <label class="field"><span>السعر القديم</span><input name="oldPrice" inputmode="decimal" autocomplete="off" placeholder="اختياري"></label>
+              </div>
+              <label class="field"><span>التصنيف</span><select name="category"></select></label>
+              <label class="field"><span>روابط الصور</span>
+                <textarea name="images" class="ltr" placeholder="https://" spellcheck="false"></textarea>
+                <small>رابط واحد في كل سطر. الصورة الأولى تظهر في بطاقة المنتج.</small></label>
+              <label class="field"><span>وصف مختصر</span><textarea name="description" maxlength="400"></textarea></label>
+              <label class="check"><input type="checkbox" name="isEvent"><span>ضمن عروض الحدث</span></label>
+              <label class="field"><span>شارة خاصة</span><input name="badge" maxlength="24" placeholder="مثال: عرض الحدث" autocomplete="off"></label>
+              <label class="field"><span>المقاسات</span><input name="sizes" placeholder="S, M, L" autocomplete="off"><small>افصل بينها بفاصلة.</small></label>
+              <label class="field"><span>الألوان</span><input name="colors" placeholder="أسود، بيج" autocomplete="off"></label>
+              <label class="field"><span>كلمات البحث</span><input name="keywords" placeholder="فستان، سهرة" autocomplete="off"><small>كلمات قد يكتبها الزائر ولا تظهر في الاسم.</small></label>
+              <label class="field"><span>درجة الطلب من 0 إلى 100</span><input name="popularity" inputmode="numeric" autocomplete="off"><small>تحدد ترتيب «الأكثر طلباً» ولا تظهر للزائر. استند إلى مبيعاتك الفعلية في لوحة شركاء SHEIN.</small></label>
+              <div style="display:flex;gap:8px;position:sticky;bottom:0;background:#fff;padding-block:10px">
+                <button class="btn" style="flex:1">حفظ المنتج</button>
+                <button type="button" class="btn btn--line" data-do="cancel-edit">إلغاء</button>
+              </div>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- الإعدادات -->
+      <section data-panel="settings" hidden>
+        <form id="settings-form" class="panel" novalidate style="display:grid;gap:32px">
+          <div style="display:grid;gap:18px">
+            <h2 style="font-size:20px;font-weight:900">المتجر</h2>
+            <label class="field"><span>اسم المتجر</span><input name="storeName" maxlength="40"><small>تجنّب وضع اسم SHEIN ضمن اسم المتجر أو عنوان الموقع، فبعض شبكات برنامج الشركاء تمنعه.</small></label>
+            <label class="field"><span>العملة</span><select name="currency"></select></label>
+            <label class="field"><span>واتساب أو إنستغرام</span><input name="contactUrl" class="ltr" placeholder="رقم واتساب مع رمز الدولة أو رابط الحساب" autocomplete="off"><small>اكتب رقم واتساب مع رمز الدولة (مثل 249XXXXXXXXX) أو رابط حسابك.</small></label>
+            <label class="field"><span>نص زر التواصل</span><input name="contactLabel" maxlength="30"></label>
+          </div>
+          <div style="display:grid;gap:18px">
+            <h2 style="font-size:20px;font-weight:900">كود الخصم</h2>
+            <label class="field"><span>الكود</span><input name="couponCode" class="ltr" maxlength="30" autocomplete="off"><small>اتركه فارغاً لإخفاء كل ما يخص الكود من المتجر.</small></label>
+            <label class="field"><span>وصف الخصم</span><input name="couponText" maxlength="40"></label>
+            <label class="field"><span>أين يستخدم المشتري الكود؟</span>
+              <select name="couponMethod"><option value="coupon">خانة الكوبون عند الدفع</option><option value="search">خانة البحث داخل SHEIN</option></select>
+              <small>أكواد الإحالة وأكواد الحملات في برنامج SHEIN Affiliate تُكتب في خانة البحث وليس في خانة الكوبون. تأكد من نوع كودك في لوحة الشركاء.</small></label>
+          </div>
+          <div style="display:grid;gap:18px">
+            <h2 style="font-size:20px;font-weight:900">الحدث</h2>
+            <label class="field"><span>عنوان الشريط العلوي</span><input name="eventTitle" maxlength="50"></label>
+            <label class="field"><span>النص المرافق</span><input name="eventText" maxlength="70"></label>
+            <label class="field"><span>موعد انتهاء الحدث</span><input name="eventEnd" type="datetime-local"><small>بتوقيت جهازك. عند انتهاء الموعد يختفي شريط الحدث وقسم العروض تلقائياً.</small></label>
+          </div>
+          <div style="display:grid;gap:18px">
+            <h2 style="font-size:20px;font-weight:900">الواجهة والتحويل</h2>
+            <label class="field"><span>العنوان الرئيسي</span><input name="heroTitle" maxlength="70"></label>
+            <label class="field"><span>النص تحت العنوان</span><textarea name="heroText" maxlength="180"></textarea></label>
+            <label class="field"><span>رابط صورة الواجهة</span><input name="heroImage" class="ltr" inputmode="url"></label>
+            <label class="check"><input type="checkbox" name="autoRedirect"><span>تحويل تلقائي إلى SHEIN من نافذة الطلب</span></label>
+            <label class="field"><span>مدة الانتظار قبل التحويل</span><select name="autoRedirectSeconds"><option value="2">ثانيتان</option><option value="3">3 ثوانٍ</option><option value="4">4 ثوانٍ</option></select></label>
+          </div>
+        </form>
+      </section>
+
+      <!-- النشر -->
+      <section data-panel="publish" hidden>
+        <div class="panel">
+          <h2 style="font-size:22px;font-weight:900">نشر التعديلات</h2>
+          <ol class="steps__list" style="grid-template-columns:1fr;margin-top:20px">
+            <li><b>خذ نسخة من الملف المحدث</b>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">
+                <button type="button" class="btn" data-do="copy-json"><svg class="icon"><use href="#i-copy"/></svg><span>نسخ الكود</span></button>
+                <button type="button" class="btn btn--line" data-do="download"><svg class="icon"><use href="#i-download"/></svg><span>تحميل ملف products.json المحدث</span></button>
+              </div></li>
+            <li><b>ضعه في مستودعك على GitHub</b>
+              <span id="gh-help">افتح الملف data/products.json في مستودعك، واضغط على أيقونة القلم، ثم احذف المحتوى القديم والصق الجديد.</span>
+              <a class="btn btn--line" id="gh-link" target="_blank" rel="noopener" style="margin-top:8px" hidden><span>فتح الملف في GitHub للتعديل</span><svg class="icon"><use href="#i-external-link"/></svg></a></li>
+            <li><b>اضغط Commit changes</b><span>تظهر التعديلات في المتجر خلال دقائق.</span></li>
+          </ol>
+        </div>
+
+        <div class="panel" style="margin-top:12px">
+          <h2 style="font-size:20px;font-weight:900">جاهزية المتجر</h2>
+          <ul class="ready" id="ready"></ul>
+        </div>
+
+        <div class="panel" style="margin-top:12px">
+          <h2 style="font-size:20px;font-weight:900">شكل الرابط عند المشاركة</h2>
+          <p style="font-size:15px;color:var(--soft);margin:4px 0 12px">يقرأ واتساب وغيره هذه الوسوم من ملف index.html مباشرة. بعد تغيير اسم المتجر، انسخها والصقها مكان الوسوم الموجودة بين تعليقي «بداية وسوم المشاركة» و«نهاية وسوم المشاركة».</p>
+          <textarea class="code" id="og" readonly aria-label="وسوم المشاركة"></textarea>
+          <button type="button" class="btn btn--line" data-do="copy-og" style="margin-top:8px"><svg class="icon"><use href="#i-copy"/></svg><span>نسخ الوسوم</span></button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
