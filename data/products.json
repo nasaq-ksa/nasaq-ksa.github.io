@@ -21,16 +21,16 @@
   "products": [
     {
       "id": "red-midi-dress",
-      "name": "فستان ميدي مطرّز بحزام عريض",
+      "name": "bingyuanjing أحذية رياضية رجالية من شبكة تنفس مع كعب سميك، أحذية عصرية طويلة ،موديل جديد",
       "description": "فستان بقصّة واسعة وتطريز زهور ناعم، مع حزام عريض يحدد الخصر. مناسب للمناسبات النهارية والعزائم.",
-      "price": 89,
-      "oldPrice": 139,
-      "category": "women",
+      "price": 93,
+      "oldPrice": 101,
+      "category": "men",
       "images": [
-        "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1",
+        "https://img.ltwebstatic.com/v4/j/spmp/2025/05/14/e2/17472179715a36888b185d84b06712207229d9d8e0_thumbnail_750x999.webp",
         "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?crop=focalpoint&fp-x=0.52&fp-y=0.52&fp-z=2.2"
       ],
-      "affiliateUrl": "https://ar.shein.com/",
+      "affiliateUrl": "https://onelink.shein.com/65/6c2o1q545hji?ismg_ol=3zNHDcGPjdy_01_KOC-C",
       "isEvent": true,
       "badge": "عرض الحدث",
       "sizes": [
@@ -51,8 +51,7 @@
         "dress"
       ],
       "popularity": 95,
-      "createdAt": "2026-12-20",
-      "demo": true
+      "createdAt": "2026-12-20"
     },
     {
       "id": "pink-chain-bag",
